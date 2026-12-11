@@ -12,11 +12,13 @@
   <meta property="og:description" content="AI products, practical workshops and writing by James Shamsi.">
   <meta property="og:image" content="https://www.jshamsi.com/assets/449eba52e20d43-2WPgf8VFcWyOONfMVp4lvu77RpM_modified_image.png">
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#f8f7f1">
+  <meta name="theme-color" content="#f5f3f9">
   <link rel="stylesheet" href="./assets/home.css">
   <script src="./assets/integrations.js" defer></script>
+  <script src="./assets/home.js" defer></script>
 </head>
 <body>
+  <div class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header shell">
     <a class="wordmark" href="./" aria-label="James Shamsi, home"><span class="mark" aria-hidden="true">JS</span> James Shamsi</a>
@@ -28,9 +30,9 @@
     <a class="header-contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
   </header>
   <main id="main" class="shell">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" data-reactive aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> AI builder &amp; workshop facilitator</p>
+        <p class="eyebrow"><span class="status-dot"></span> Independent AI builder &amp; trainer</p>
         <h1 id="hero-title">Practical AI for people doing <em>good work.</em></h1>
         <p class="lede">I’m James. I build AI products and help charities and teams use AI in their everyday work.</p>
         <div class="hero-actions">
@@ -39,29 +41,32 @@
         </div>
       </div>
       <figure class="portrait">
-        <div class="portrait-grid" aria-hidden="true"></div>
+        <div class="portrait-grid" aria-hidden="true"><span></span></div>
         <img src="./assets/home-james-susie.webp" alt="James with his Samoyed, Susie" width="840" height="840" fetchpriority="high">
         <figcaption><span>James &amp; Susie</span><span>London, UK</span></figcaption>
       </figure>
     </section>
 
     <section id="work" class="section" aria-labelledby="work-title">
-      <div class="section-heading"><h2 id="work-title">What I do</h2></div>
+      <div class="section-heading"><h2 id="work-title">Selected work</h2><a class="text-link" href="#contact">Work with me <span aria-hidden="true">↗</span></a></div>
       <div class="work-grid">
-        <a class="work-card work-charity" href="ai-charity/">
+        <a class="work-card work-product" href="https://bigears.ai/" data-reactive>
+          <span class="work-type">Product · AI for PR</span><span class="arrow" aria-hidden="true">↗</span>
+          <div class="work-copy">
+            <h3>Big Ears AI</h3>
+            <p>Find timely media opportunities and turn them into relevant PR pitches.</p>
+          </div>
+          <div class="signal-flow" aria-hidden="true">
+            <span><i></i> Find the story</span><span><i></i> Sharpen the angle</span><span><i></i> Draft the pitch</span>
+          </div>
+        </a>
+        <a class="work-card work-charity" href="ai-charity/" data-reactive>
           <span class="work-type">For charities</span><span class="arrow" aria-hidden="true">↗</span>
-          <h3>AI for charities</h3>
-          <p>Put AI to work on fundraising, communications and everyday admin.</p>
+          <div class="work-copy"><h3>AI for charities</h3><p>Put AI to work on fundraising, communications and everyday admin.</p></div>
         </a>
-        <a class="work-card work-product" href="https://bigears.ai/">
-          <span class="work-type">What I’m building</span><span class="arrow" aria-hidden="true">↗</span>
-          <h3>Big Ears AI</h3>
-          <p>Find timely media opportunities and turn them into relevant PR pitches.</p>
-        </a>
-        <a class="work-card work-training" href="training/">
+        <a class="work-card work-training" href="training/" data-reactive>
           <span class="work-type">For teams</span><span class="arrow" aria-hidden="true">↗</span>
-          <h3>Workshops &amp; training</h3>
-          <p>Hands-on sessions using real tasks from your team’s work.</p>
+          <div class="work-copy"><h3>Workshops &amp; training</h3><p>Hands-on sessions using real tasks from your team’s work.</p></div>
         </a>
       </div>
       <p class="more-work"><a class="text-link" href="ai/">Get AI help <span aria-hidden="true">↗</span></a><a class="text-link" href="ai-pr/">Explore AI-powered PR <span aria-hidden="true">↗</span></a><a class="text-link" href="ig-crm/">See my Instagram CRM <span aria-hidden="true">↗</span></a></p>

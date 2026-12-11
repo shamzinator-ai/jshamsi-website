@@ -1,0 +1,11 @@
+{
+  "html_files": 51,
+  "content_routes": 50,
+  "native_accordion_items": 69,
+  "asset_files": 242,
+  "errors": [],
+  "external_render_assets": [],
+  "existing_duplicate_ids": {},
+  "browser_status": "Original desktop site inspected in Chrome. Recreated site still requires live browser review after deployment; cloud Chrome cannot access the local server.",
+  "result": "pass"
+}

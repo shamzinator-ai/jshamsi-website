@@ -15,43 +15,86 @@
 <link rel="stylesheet" href="./assets/portfolio-2026.css">
 <script src="./assets/portfolio-2026.js" defer></script>
 <script src="./assets/integrations.js" defer></script><link rel="stylesheet" href="./assets/studio-2026.css"><script src="./assets/studio-2026.js" defer></script><link rel="stylesheet" href="./assets/evidence-2026.css"><script src="./assets/evidence-2026.js" defer></script><style>
+/* Homepage motion and composition. */
+.studio-home {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 92% 19%, #dfc8eb90, transparent 53%),
+    radial-gradient(ellipse at 61% 94%, #d0b4db90, transparent 58%),
+    #f0e6eb;
+}
+.studio-home .studio-home-copy {
+  animation: homepage-intro .65s cubic-bezier(.2,.78,.25,1) both;
+}
 .hero-with-susie {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  min-height: 0;
-  margin: 0;
-  padding: clamp(12px, 3vw, 36px);
+  position: relative; isolation: isolate; display: grid; place-items: center;
+  min-height: 0; margin: 0; padding: clamp(13px, 3.8vw, 48px);
+  background: none; border: 0;
 }
 .hero-with-susie::before {
-  position: absolute; z-index: -2; inset: 2%; border-radius: 50%;
-  background: radial-gradient(ellipse at center, #ab7ab447 0, #be9cc53b 34%, transparent 72%);
+  position: absolute; z-index: -2; inset: -5%; border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 57% 46%, #8c50a347 0, #b373b942 27%, transparent 66%),
+    radial-gradient(ellipse at 40% 61%, #d1aed1b0 3%, transparent 62%);
   content: "";
-  animation: portrait-light 8s ease-in-out infinite alternate;
+  animation: portrait-light 9s ease-in-out infinite alternate;
 }
 .hero-with-susie::after {
-  position: absolute; z-index: -1; inset: 8%;
-  border: 1px solid #91699580;
-  border-right-color: #b084b520;
-  border-radius: 48% 52% 51% 49%;
+  position: absolute; z-index: -1; inset: 7%;
+  border: 1px solid #84568f65;
+  border-right-color: #bb86bb30;
+  border-radius: 41% 59% 56% 44%;
   content: "";
-  animation: portrait-orbit 24s linear infinite;
+  animation: portrait-orbit 26s linear infinite;
 }
 .studio-home .hero-with-susie > img {
   width: min(100%, 325px); height: auto; aspect-ratio: 1;
   object-fit: contain; border-radius: 0;
-  filter: drop-shadow(0 12px 22px #4d255936);
-  animation: portrait-arrive .65s cubic-bezier(.2,.8,.25,1) both;
+  filter: drop-shadow(0 18px 28px #4d25593d);
+  animation: portrait-arrive .8s .08s cubic-bezier(.2,.8,.25,1) both;
 }
-@keyframes portrait-light { to { transform: scale(1.13); opacity: .68; } }
+@keyframes homepage-intro { from { transform: translateY(12px); opacity: .3; } }
+@keyframes portrait-light { to { transform: translate(3%, -2%) scale(1.13); opacity: .65; } }
 @keyframes portrait-orbit { to { transform: rotate(360deg); } }
 @keyframes portrait-arrive { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+.proof a { transition: background-color .2s ease; }
+.proof a > span[aria-hidden] { transition: transform .22s ease; }
+.proof a:is(:hover,:focus-visible) > span[aria-hidden] { transform: translate(3px,-3px); }
+.studio-work .project-main {
+  display: grid; isolation: isolate; position: relative;
+  grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(350px,1fr);
+}
+.studio-work .project-main > img {
+  grid-area: 1 / 1; width: 100%; height: 100%; max-height: none;
+}
+.studio-work .project-main > div {
+  grid-area: 1 / 1; align-self: end; z-index: 1;
+  padding: clamp(22px, 4vw, 44px);
+  background: linear-gradient(0deg,#211528 0%,#211528dd 64%,transparent);
+}
+.studio-work .project-main .studio-arrow {
+  right: 20px; bottom: 22px;
+  display: grid; place-items: center; width: 38px; height: 38px;
+  border: 1px solid #e9d6eb95; border-radius: 50%;
+}
+.career-list details[open] > p { animation: timeline-detail .28s ease-out both; }
+@keyframes timeline-detail { from { opacity:.4; transform: translateY(-3px); } }
+.stories .story { transition: box-shadow .22s ease, border-color .22s ease; }
+.stories .story:is(:hover,:focus-visible) {
+  border-color: #9873a0;
+  box-shadow: 0 10px 24px #4829501a;
+}
 @media (max-width: 640px) {
   .studio-home .hero-with-susie > img { width: min(100%, 245px); }
+  .studio-work .project-main { grid-template-rows: minmax(260px,1fr); }
+  .studio-work .project-main > img { min-height: 260px; }
+  .studio-work .project-main > div { padding: 28px 50px 20px 19px; }
+  .studio-work .project-main .studio-arrow { right: 10px; bottom: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-with-susie::before, .hero-with-susie::after, .studio-home .hero-with-susie > img { animation: none; }
+  .studio-home .studio-home-copy, .hero-with-susie::before, .hero-with-susie::after,
+  .studio-home .hero-with-susie > img, .career-list details[open] > p { animation: none; }
+  .proof a, .proof a > span[aria-hidden], .stories .story { transition: none; }
 }
 </style>
 </head>

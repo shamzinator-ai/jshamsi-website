@@ -2,6 +2,13 @@
 'use strict';
 (() => {
   if (!['www.jshamsi.com', 'jshamsi.com'].includes(location.hostname)) return;
+  // Vercel serves this collector on the first-party domain after deployment.
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  const vercelAnalytics = document.createElement('script');
+  vercelAnalytics.src = '/_vercel/insights/script.js';
+  vercelAnalytics.defer = true;
+  document.head.append(vercelAnalytics);
+
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());

@@ -56,6 +56,7 @@
         <div hidden><input name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
         <input type="hidden" name="_subject" value="New enquiry from jshamsi.com">
         <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://www.jshamsi.com/contact/?sent=1">
         <p class="enquiry-note">This form uses FormSubmit to forward your enquiry by email. Please leave out confidential or sensitive information.</p>
         <button type="submit" class="pill">Send enquiry <span aria-hidden="true">↗</span></button>
         <p id="enquiry-status" role="status" aria-live="polite"></p>
@@ -66,36 +67,10 @@
 </main>
 <footer class="shell footer"><a class="brand" href="../">James Shamsi</a><a href="../blog/">Writing</a><a href="mailto:jamesshamsi@gmail.com">Email James ↗</a><a href="#main">Back to top ↑</a></footer>
 <script>
-const form = document.querySelector("#enquiry-form");
 const topic = document.querySelector("#enquiry-topic");
-const initialTopic = new URLSearchParams(window.location.search).get("topic");
-if (Array.from(topic.options).some(option => option.value === initialTopic)) topic.value = initialTopic;
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const status = document.querySelector("#enquiry-status");
-  const submit = form.querySelector('button[type="submit"]');
-  submit.disabled = true;
-  status.textContent = "Sending…";
-  try {
-    const endpoint = new URL(form.action);
-    endpoint.pathname = "/ajax" + endpoint.pathname;
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: { Accept: "application/json" },
-      body: new FormData(form),
-    });
-    const result = await response.json();
-    if (!response.ok || ![true, "true"].includes(result.success) || /activat|confirm.*email/i.test(result.message || "")) {
-      throw new Error("Enquiry delivery was not confirmed.");
-    }
-    form.reset();
-    if (initialTopic) topic.value = initialTopic;
-    status.textContent = "Thanks. Your enquiry was sent.";
-  } catch {
-    status.textContent = "I couldn’t confirm that the form sent your message. Please use the direct email link below.";
-  } finally {
-    submit.disabled = false;
-  }
-});
+const query = new URLSearchParams(location.search);
+const requestedTopic = query.get("topic");
+if (Array.from(topic.options).some(option => option.value === requestedTopic)) topic.value = requestedTopic;
+if (query.get("sent") === "1") document.querySelector("#enquiry-status").textContent = "Thanks. Your enquiry was sent.";
 </script>
 </body></html>

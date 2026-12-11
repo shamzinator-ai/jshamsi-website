@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact James Shamsi</title><meta name="description" content="Charity, AI and growth marketing.">
+<link rel="icon" href="../assets/7dd2f24ffc68cc-2DldrMztPatpYdKPJaVyuGTwgIo_gUTbQFSG_400x400.jpg">
+<meta property="og:url" content="https://www.jshamsi.com/contact/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact James Shamsi">
+<meta property="og:description" content="Charity, AI and growth marketing.">
+<meta property="og:site_name" content="James Shamsi">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Contact James Shamsi">
+<meta name="twitter:description" content="Charity, AI and growth marketing.">
+<link rel="canonical" href="https://www.jshamsi.com/contact/">
+<meta name="theme-color" content="#171423">
+<link rel="stylesheet" href="../assets/portfolio-2026.css">
+<script src="../assets/portfolio-2026.js" defer></script>
+<script src="../assets/integrations.js" defer></script><link rel="stylesheet" href="../assets/studio-2026.css"><script src="../assets/studio-2026.js" defer></script><link rel="stylesheet" href="../assets/evidence-2026.css"><style>
+.enquiry-card { width:min(100%, 750px); margin:clamp(20px,6vw,65px) auto; }
+.enquiry-card h1 { font-size:clamp(2.4rem,5.6vw,4.3rem); margin:0 0 .6rem; }
+.enquiry-card form { display:grid; gap:.95rem; margin-top:1.25rem; }
+.enquiry-card label { display:grid; gap:.3rem; font-weight:650; }
+.enquiry-card input, .enquiry-card select, .enquiry-card textarea { width:100%; padding:.7rem .8rem; color:inherit; background:#fff; border:1px solid #9e89a6; border-radius:8px; font:inherit; }
+.enquiry-card textarea { min-height:8rem; resize:vertical; }
+.enquiry-card button { justify-self:start; cursor:pointer; font:inherit; }
+.enquiry-card button[disabled] { opacity:.65; cursor:wait; }
+.enquiry-card .enquiry-note { font-size:.92rem; }
+.enquiry-card [role=status]:not(:empty) { border-inline-start:3px solid #6d4a73; padding:.5rem .75rem; }
+</style>
+</head>
+<body><div class="reading-progress" aria-hidden="true"></div><a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="mast-inner">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">JS</span>James Shamsi</a>
+      <nav class="nav-links" aria-label="Main navigation"><a href="../#work">Work</a><a href="../#about">Experience</a><a href="../training/">Workshops</a><a href="../blog/">Writing</a></nav>
+      <a class="contact-link" href="../#contact">Contact <span aria-hidden="true">↗</span></a>
+    </div></header>
+<main id="main" class="shell">
+  <section class="studio-callout enquiry-card" aria-labelledby="enquiry-title">
+    <div>
+      <h1 id="enquiry-title">Talk to James</h1>
+      <p>Tell me what you’re looking for. I’ll reply by email.</p>
+      <form id="enquiry-form" method="post" action="https://formsubmit.co/jamesshamsi@gmail.com">
+        <label>Your name <input name="name" autocomplete="name" maxlength="120" required></label>
+        <label>Your email <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label>Organisation (optional) <input name="organisation" autocomplete="organization" maxlength="150"></label>
+        <label>What can I help with?
+          <select name="topic" id="enquiry-topic" required>
+            <option value="">Choose a topic</option>
+            <option value="training">AI training or workshops</option>
+            <option value="consulting">AI advice or consulting</option>
+            <option value="crm">Instagram CRM access</option>
+            <option value="volunteering">Charity collaboration or volunteering</option>
+            <option value="other">Something else</option>
+          </select>
+        </label>
+        <label>A bit about what you need <textarea name="message" maxlength="3000" required></textarea></label>
+        <div hidden><input name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
+        <input type="hidden" name="_subject" value="New enquiry from jshamsi.com">
+        <input type="hidden" name="_template" value="table">
+        <p class="enquiry-note">This form uses FormSubmit to forward your enquiry by email. Please leave out confidential or sensitive information.</p>
+        <button type="submit" class="pill">Send enquiry <span aria-hidden="true">↗</span></button>
+        <p id="enquiry-status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="enquiry-note">You can also email me directly at <a href="mailto:jamesshamsi@gmail.com">jamesshamsi@gmail.com</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="shell footer"><a class="brand" href="../">James Shamsi</a><a href="../blog/">Writing</a><a href="mailto:jamesshamsi@gmail.com">Email James ↗</a><a href="#main">Back to top ↑</a></footer>
+<script>
+const form = document.querySelector("#enquiry-form");
+const topic = document.querySelector("#enquiry-topic");
+const initialTopic = new URLSearchParams(window.location.search).get("topic");
+if (Array.from(topic.options).some(option => option.value === initialTopic)) topic.value = initialTopic;
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const status = document.querySelector("#enquiry-status");
+  const submit = form.querySelector('button[type="submit"]');
+  submit.disabled = true;
+  status.textContent = "Sending…";
+  try {
+    const endpoint = new URL(form.action);
+    endpoint.pathname = "/ajax" + endpoint.pathname;
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: new FormData(form),
+    });
+    const result = await response.json();
+    if (!response.ok || ![true, "true"].includes(result.success) || /activat|confirm.*email/i.test(result.message || "")) {
+      throw new Error("Enquiry delivery was not confirmed.");
+    }
+    form.reset();
+    if (initialTopic) topic.value = initialTopic;
+    status.textContent = "Thanks. Your enquiry was sent.";
+  } catch {
+    status.textContent = "I couldn’t confirm that the form sent your message. Please use the direct email link below.";
+  } finally {
+    submit.disabled = false;
+  }
+});
+</script>
+</body></html>

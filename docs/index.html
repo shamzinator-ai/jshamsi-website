@@ -20,35 +20,38 @@
   isolation: isolate;
   display: grid;
   place-items: center;
-  gap: 14px;
+  min-height: 0;
   margin: 0;
-  padding: clamp(22px, 4vw, 48px);
-  border: 1px solid #715b80;
-  border-radius: 18px;
-  background: radial-gradient(ellipse at 50% 38%, #805d90, #3b294e 75%);
-  color: #fff7fb;
+  padding: clamp(12px, 3vw, 36px);
 }
 .hero-with-susie::before {
-  position: absolute;
-  z-index: -1;
-  inset: 9% 9% 15%;
-  border: 1px solid #d5b3e25c;
-  border-radius: 50%;
+  position: absolute; z-index: -2; inset: 2%; border-radius: 50%;
+  background: radial-gradient(ellipse at center, #ab7ab447 0, #be9cc53b 34%, transparent 72%);
   content: "";
+  animation: portrait-light 8s ease-in-out infinite alternate;
+}
+.hero-with-susie::after {
+  position: absolute; z-index: -1; inset: 8%;
+  border: 1px solid #91699580;
+  border-right-color: #b084b520;
+  border-radius: 48% 52% 51% 49%;
+  content: "";
+  animation: portrait-orbit 24s linear infinite;
 }
 .studio-home .hero-with-susie > img {
-  width: min(100%, 310px);
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: contain;
-  border-radius: 0;
+  width: min(100%, 325px); height: auto; aspect-ratio: 1;
+  object-fit: contain; border-radius: 0;
+  filter: drop-shadow(0 12px 22px #4d255936);
+  animation: portrait-arrive .65s cubic-bezier(.2,.8,.25,1) both;
 }
-.hero-with-susie figcaption {
-  text-align: center;
-  font-size: .83rem;
-}
+@keyframes portrait-light { to { transform: scale(1.13); opacity: .68; } }
+@keyframes portrait-orbit { to { transform: rotate(360deg); } }
+@keyframes portrait-arrive { from { opacity: 0; transform: translateY(10px) scale(.97); } }
 @media (max-width: 640px) {
-  .studio-home .hero-with-susie > img { width: min(100%, 250px); }
+  .studio-home .hero-with-susie > img { width: min(100%, 245px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-with-susie::before, .hero-with-susie::after, .studio-home .hero-with-susie > img { animation: none; }
 }
 </style>
 </head>
@@ -65,7 +68,6 @@
       <div class="actions"><a class="pill" href="#work">See what I’ve built <span aria-hidden="true">↗</span></a><a class="pill quiet" href="#about">Career timeline <span aria-hidden="true">↗</span></a></div></div>
       <figure class="studio-home-visual hero-with-susie">
         <img src="./assets/home-james-susie.webp" width="840" height="840" alt="James holding his Samoyed, Susie" fetchpriority="high" decoding="async">
-        <figcaption>Me and Susie, my Samoyed.</figcaption>
       </figure></section>
       <section class="proof" aria-label="Experience at a glance">
         <a href="#role-twinkl"><strong>6</strong><span>People on the AI team I built at Twinkl</span><span aria-hidden="true">↗</span></a>
@@ -81,8 +83,8 @@
       <section class="studio-section career" id="about"><div class="studio-section-title"><p class="eyebrow">Career timeline</p><h2>From viral videos to practical AI.</h2><p>I started out making videos and pulling off PR stunts in LA. I’m now based in London, where I build AI tools and help charity teams use them in their day-to-day work.</p><a class="inline-link" href="https://www.linkedin.com/in/jamessamirshamsi/">LinkedIn ↗</a></div><ol class="career-list"><li id="role-charity"><span class="career-date">Now</span><details open><summary><span><strong>Charity Digital</strong><span class="career-role">Freelance AI Trainer</span></span><span class="timeline-toggle" aria-hidden="true">+</span></summary><p>Run hands-on AI workshops for nonprofit teams, from first prompts and safe use to building agents for real tasks.</p><a class="inline-link" href="training/">Explore the work ↗</a></details></li><li id="role-bigears"><span class="career-date">2026</span><details open><summary><span><strong>Big Ears AI</strong><span class="career-role">Founder and builder</span></span><span class="timeline-toggle" aria-hidden="true">+</span></summary><p>Built and launched a market intelligence platform for PR and research, with AI agents that draft outreach for people to review.</p><a class="inline-link" href="ai-pr/">Explore the work ↗</a></details></li><li id="role-twinkl"><span class="career-date">2024–26</span><details><summary><span><strong>Twinkl Educational Publishing</strong><span class="career-role twinkl-roles"><span>AI Innovation Manager</span><span>AI Innovation Lead</span></span></span><span class="timeline-toggle" aria-hidden="true">+</span></summary><p>Built and led the AI innovation team. Helped Growth, Sales and Customer Experience teams find useful AI applications, train staff and improve everyday workflows.</p></details></li><li id="role-violet"><span class="career-date">2019–22</span><details><summary><span><strong>Violet Management</strong><span class="career-role">Co-founder and CMO</span></span><span class="timeline-toggle" aria-hidden="true">+</span></summary><p>Co-founded a creator management agency and led its marketing as the business grew and was later sold.</p></details></li><li id="role-social"><span class="career-date">2017–20</span><details><summary><span><strong>Social IQ</strong><span class="career-role">Co-founder</span></span><span class="timeline-toggle" aria-hidden="true">+</span></summary><p>Built a PR and influencer agency that worked with Capitol Records and secured coverage in BBC, Bloomberg and TechCrunch.</p></details></li><li id="role-gnarbox"><span class="career-date">2015–17</span><details><summary><span><strong>GNARBOX & viral campaigns</strong><span class="career-role">VP of Marketing and consultant</span></span><span class="timeline-toggle" aria-hidden="true">+</span></summary><p>Helped launch GNARBOX products on Kickstarter and produced viral videos.</p><a class="inline-link" href="#press">Explore the work ↗</a></details></li></ol></section><section class="section" id="writing"><div class="section-title"><h2>Writing</h2><a class="inline-link" href="./blog/">Visit the blog ↗</a></div><div class="stories"><a class="story" href="./how-to-use-perplexity-for-lead-enrichment-in-google-sheets/"><img src="./assets/studio-press.webp" alt="" loading="lazy" width="400" height="240">
     <div><p class="eyebrow">AI workflows</p><h3>Use Perplexity to enrich leads in Google Sheets</h3><span aria-hidden="true">↗</span></div></a><a class="story" href="./old5ways/"><img src="./assets/studio-charity.webp" alt="" loading="lazy" width="400" height="240">
     <div><p class="eyebrow">Charities</p><h3>Five quick AI wins for your charity</h3><span aria-hidden="true">↗</span></div></a><a class="story" href="./1-tip-to-make-chatgpt-significantly-more-powerful-for-you-/"><img src="./assets/studio-workshop.webp" alt="" loading="lazy" width="400" height="240">
-    <div><p class="eyebrow">Prompting</p><h3>One tip to make ChatGPT more useful</h3><span aria-hidden="true">↗</span></div></a></div><details class="archive"><summary>Browse more articles <span aria-hidden="true">+</span></summary><div class="link-list"><a href="8-ways-to-find-new-donors/"><span>8 tips to find new donors for your charity</span><span aria-hidden="true">↗</span></a><a href="lessons-from-toxic-ex-business-partners-legal-conflicts/"><span>Lessons from toxic business partners and legal conflicts</span><span aria-hidden="true">↗</span></a><a href="how-to-be-a-better-leader-and-manager/?src=fromhome"><span>5 tips to be a better leader and manager</span><span aria-hidden="true">↗</span></a><a href="tips-for-happier-more-creative-innovative-remote-teams/"><span>Tips for happier, more productive &amp; innovative remote teams</span><span aria-hidden="true">↗</span></a><a href="-personal-uses-of-chatgpt-code-interpreter-/"><span>🤖 How to use AI with your Apple Health Data to get personal insights</span><span aria-hidden="true">↗</span></a><a href="how-to-earn-free-pr-for-your-charity/"><span>How to get free PR coverage for your charity</span><span aria-hidden="true">↗</span></a><a href="https://bit.ly/3edVPk5"><span>3 Ways to Immediately Get More ROI From Your Instagram Marketing</span><span aria-hidden="true">↗</span></a><a href="https://bit.ly/3CI9jid"><span>3 Tricks to Become an Instagram Influencer</span><span aria-hidden="true">↗</span></a><a href="halo-web3-343-industries-blockchain-dao/"><span>How web3 could save Halo’s future</span><span aria-hidden="true">↗</span></a><a href="1-quick-tip-to-improve-the-effectiveness-of-any-document-you-send/"><span>1 quick tip to improve the effectiveness of any pitch deck</span><span aria-hidden="true">↗</span></a></div></details></section>
+    <div><p class="eyebrow">Prompting</p><h3>One tip to make ChatGPT more useful</h3><span aria-hidden="true">↗</span></div></a></div><details class="archive"><summary>Browse more articles <span aria-hidden="true">+</span></summary><div class="link-list"><a href="8-ways-to-find-new-donors/"><span>8 tips to find new donors for your charity</span><span aria-hidden="true">↗</span></a><a href="lessons-from-toxic-ex-business-partners-legal-conflicts/"><span>Lessons from toxic business partners and legal conflicts</span><span aria-hidden="true">↗</span></a><a href="how-to-be-a-better-leader-and-manager/?src=fromhome"><span>5 tips to be a better leader and manager</span><span aria-hidden="true">↗</span></a><a href="tips-for-happier-more-creative-innovative-remote-teams/"><span>Tips for happier, more productive &amp; innovative remote teams</span><span aria-hidden="true">↗</span></a><a href="-personal-uses-of-chatgpt-code-interpreter-/"><span>🤖 How to use AI with your Apple Health Data to get personal insights</span><span aria-hidden="true">↗</span></a><a href="how-to-earn-free-pr-for-your-charity/"><span>How to get free PR coverage for your charity</span><span aria-hidden="true">↗</span></a><a href="https://www.entrepreneur.com/science-technology/3-ways-to-immediately-get-more-roi-from-your-instagram/314697"><span>3 Ways to Immediately Get More ROI From Your Instagram Marketing</span><span aria-hidden="true">↗</span></a><a href="https://www.entrepreneur.com/science-technology/3-tricks-to-become-an-instagram-influencer/306934"><span>3 Tricks to Become an Instagram Influencer</span><span aria-hidden="true">↗</span></a><a href="halo-web3-343-industries-blockchain-dao/"><span>How web3 could save Halo’s future</span><span aria-hidden="true">↗</span></a><a href="1-quick-tip-to-improve-the-effectiveness-of-any-document-you-send/"><span>1 quick tip to improve the effectiveness of any pitch deck</span><span aria-hidden="true">↗</span></a></div></details></section>
     <section class="section" id="press"><div class="section-title"><h2>In the press</h2></div><div class="press-list"><a href="https://www.businessinsider.com/how-do-you-go-viral-james-shamsi-2016-4?r=US&amp;IR=T"><span>Business Insider</span><strong>Making a living from viral stunts</strong><span aria-hidden="true">↗</span></a><a href="https://www.huffingtonpost.co.uk/entry/how-one-man-tricked-instagram-to-show-support-for-freethenipple_n_55d74a40e4b0a40aa3aab1c7"><span>HuffPost</span><strong>How #FreeTheNipple spread on Instagram</strong><span aria-hidden="true">↗</span></a><a href="https://bit.ly/how-to-viral-entrepreneur"><span>Entrepreneur</span><strong>How to make something go viral</strong><span aria-hidden="true">↗</span></a><a href="https://www.etonline.com/news/164377_how_the_kardblock_app_will_help_give_you_a_kardashian_free_life"><span>Entertainment Tonight</span><strong>How Kardblock started</strong><span aria-hidden="true">↗</span></a></div></section>
-    <section class="studio-callout" id="contact"><div><h2>Let’s talk.</h2><p>Have an idea you want to test, or a task your team is tired of doing by hand? Tell me about it.</p></div><div class="actions"><a class="pill" href="mailto:jamesshamsi@gmail.com">Email me <span aria-hidden="true">↗</span></a><a class="pill quiet" href="https://www.instagram.com/jamesshamsi">Instagram <span aria-hidden="true">↗</span></a></div></section></main>
+    <section class="studio-callout" id="contact"><div><h2>Let’s talk.</h2><p>Have an idea you want to test, or a task your team is tired of doing by hand? Tell me about it.</p></div><div class="actions"><a class="pill" href="./contact/">Send an enquiry <span aria-hidden="true">↗</span></a><a class="pill quiet" href="https://www.instagram.com/jamesshamsi">Instagram <span aria-hidden="true">↗</span></a></div></section></main>
 <footer class="shell footer"><a class="brand" href="./">James Shamsi</a><a href="./blog/">Writing</a><a href="mailto:jamesshamsi@gmail.com">Email James ↗</a><a href="#main">Back to top ↑</a></footer>
 </body></html>

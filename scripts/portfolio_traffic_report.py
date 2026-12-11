@@ -11,7 +11,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
-PROJECT = "jshamsi-website-docs"
+PROJECT = "prj_O6ON51oVBdP1KjozCpK2bcOCmaCL"
 TEAM = "team_AN6WL9jg3eFAOsVrFRXLAtts"
 INBOX = "jamesshamsi@gmail.com"
 DASHBOARD = "https://vercel.com/shamsis-projects-39c34b26/jshamsi-website-docs/analytics"
@@ -66,10 +66,12 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true", help="Verify analytics and Gmail without sending")
     args = parser.parse_args()
-    today = datetime.now(UK).date()
-    report_date = today - timedelta(days=1)
+    now = datetime.now(UK)
+    today = now.date()
+    # The manual check can exercise today's newly recorded events.
+    report_date = today if args.dry_run else today - timedelta(days=1)
     start = datetime.combine(report_date, time.min, UK)
-    end = datetime.combine(today, time.min, UK) - timedelta(milliseconds=1)
+    end = now if args.dry_run else datetime.combine(today, time.min, UK) - timedelta(milliseconds=1)
     counts = query("visits/count", start, end)
     visitors = counts["visitors"]
     pageviews = counts["pageviews"]

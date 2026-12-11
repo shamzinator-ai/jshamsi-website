@@ -1,0 +1,33 @@
+name: Portfolio traffic report
+
+on:
+  schedule:
+    - cron: '17 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-traffic-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check or send the daily traffic report
+        env:
+          PORTFOLIO_VERCEL_TOKEN: ${{ secrets.PORTFOLIO_VERCEL_TOKEN }}
+          PORTFOLIO_GMAIL_APP_PASSWORD: ${{ secrets.PORTFOLIO_GMAIL_APP_PASSWORD }}
+          REPORT_EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$REPORT_EVENT" = "workflow_dispatch" ]; then
+            python3 scripts/portfolio_traffic_report.py --dry-run
+          else
+            python3 scripts/portfolio_traffic_report.py
+          fi

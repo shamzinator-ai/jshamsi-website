@@ -13,14 +13,14 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 PROJECT = "prj_O6ON51oVBdP1KjozCpK2bcOCmaCL"
-TEAM = "team_AN6WL9jg3eFAOsVrFRXLAtts"
+TEAM = "shamsis-projects-39c34b26"
 INBOX = "jamesshamsi@gmail.com"
 DASHBOARD = "https://vercel.com/shamsis-projects-39c34b26/jshamsi-website-docs/analytics"
 UK = ZoneInfo("Europe/London")
 
 
 def query(resource, start, end, **options):
-    params = {"projectId": PROJECT, "teamId": TEAM, "since": start.isoformat(),
+    params = {"projectId": PROJECT, "slug": TEAM, "since": start.isoformat(),
               "until": end.isoformat(), **options}
     url = "https://api.vercel.com/v1/query/web-analytics/" + resource + "?" + urlencode(params, doseq=True)
     request = Request(url, headers={"Authorization": "Bearer " + os.environ["PORTFOLIO_VERCEL_TOKEN"]})
@@ -78,24 +78,22 @@ def main():
     report_date = today if args.dry_run else today - timedelta(days=1)
     start = datetime.combine(report_date, time.min, UK)
     end = now if args.dry_run else datetime.combine(today, time.min, UK) - timedelta(milliseconds=1)
+    mail_ok = True
     if args.dry_run:
-        project_url = f"https://api.vercel.com/v9/projects/{PROJECT}?teamId={TEAM}"
-        request = Request(project_url, headers={"Authorization": "Bearer " + os.environ["PORTFOLIO_VERCEL_TOKEN"]})
         try:
-            with urlopen(request, timeout=25) as response:
-                if json.load(response).get("id") != PROJECT:
-                    raise RuntimeError("Vercel returned a different project.")
-            print("Portfolio project access verified.")
-        except HTTPError as error:
-            raise RuntimeError(f"Vercel rejected project access with HTTP {error.code}.") from None
-        with smtp_connection():
-            print("Gmail authentication verified without sending.")
+            with smtp_connection():
+                print("Gmail authentication verified without sending.")
+        except (OSError, smtplib.SMTPException) as error:
+            mail_ok = False
+            print(f"Gmail authentication check failed ({type(error).__name__}).")
     counts = query("visits/count", start, end)
     visitors = counts["visitors"]
     pageviews = counts["pageviews"]
 
     if not isinstance(visitors, int) or visitors < 0:
         raise RuntimeError("Vercel returned an unexpected visitor count.")
+    if not mail_ok:
+        raise RuntimeError("Gmail authentication check did not pass.")
     if visitors == 0:
         print("No visitors. No email sent.")
         return
@@ -126,7 +124,7 @@ def main():
     if not args.dry_run:
         with smtp_connection() as smtp:
             smtp.send_message(message)
-    print("Vercel and Gmail authentication verified. No email sent." if args.dry_run else "Traffic email sent.")
+    print("Analytics report built and Gmail verified. No email sent." if args.dry_run else "Traffic email sent.")
 
 
 if __name__ == "__main__":

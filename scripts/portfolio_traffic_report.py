@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 import smtplib
 import ssl
 from datetime import datetime, time, timedelta
@@ -27,7 +28,12 @@ def query(resource, start, end, **options):
         with urlopen(request, timeout=25) as response:
             return json.load(response)["data"]
     except HTTPError as error:
-        raise RuntimeError(f"Vercel analytics {resource} returned HTTP {error.code}.") from None
+        try:
+            code = json.load(error).get("error", {}).get("code", "")
+        except ValueError:
+            code = ""
+        code = code if re.fullmatch(r"[a-zA-Z0-9_]{1,50}", str(code)) else "unknown"
+        raise RuntimeError(f"Vercel analytics {resource} returned HTTP {error.code} ({code}).") from None
 
 
 def breakdown(rows, dimension, metric, property_name=None):
@@ -72,6 +78,18 @@ def main():
     report_date = today if args.dry_run else today - timedelta(days=1)
     start = datetime.combine(report_date, time.min, UK)
     end = now if args.dry_run else datetime.combine(today, time.min, UK) - timedelta(milliseconds=1)
+    if args.dry_run:
+        project_url = f"https://api.vercel.com/v9/projects/{PROJECT}?teamId={TEAM}"
+        request = Request(project_url, headers={"Authorization": "Bearer " + os.environ["PORTFOLIO_VERCEL_TOKEN"]})
+        try:
+            with urlopen(request, timeout=25) as response:
+                if json.load(response).get("id") != PROJECT:
+                    raise RuntimeError("Vercel returned a different project.")
+            print("Portfolio project access verified.")
+        except HTTPError as error:
+            raise RuntimeError(f"Vercel rejected project access with HTTP {error.code}.") from None
+        with smtp_connection():
+            print("Gmail authentication verified without sending.")
     counts = query("visits/count", start, end)
     visitors = counts["visitors"]
     pageviews = counts["pageviews"]
@@ -79,9 +97,6 @@ def main():
     if not isinstance(visitors, int) or visitors < 0:
         raise RuntimeError("Vercel returned an unexpected visitor count.")
     if visitors == 0:
-        if args.dry_run:
-            with smtp_connection():
-                print("Vercel and Gmail authentication verified.")
         print("No visitors. No email sent.")
         return
 
@@ -108,8 +123,8 @@ def main():
         "Scroll depth\n" + breakdown(scroll, "eventData/scroll", "count", "scroll"),
         "Private analytics dashboard\n" + DASHBOARD,
     ]))
-    with smtp_connection() as smtp:
-        if not args.dry_run:
+    if not args.dry_run:
+        with smtp_connection() as smtp:
             smtp.send_message(message)
     print("Vercel and Gmail authentication verified. No email sent." if args.dry_run else "Traffic email sent.")
 

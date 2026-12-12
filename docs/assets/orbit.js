@@ -117,7 +117,7 @@
   const ice=pearl(['#fffaff','#e7e4ff','#9dadff','#4433bb','#160942','#99ddff']);
   const pink=pearl(['#ffffff','#ffe1fa','#ff99d8','#9520a0','#400960','#ffb6e7']);
   let back,front,unit;
-  function orbit(t,dx,dy) {
+  function orbit(t,dx,dy,travel) {
 
     for (const {ctx:c,w,h} of [back,front]) {
       c.clearRect(0,0,w,h);c.save();c.translate(w/2,h/2);c.scale(unit,unit);
@@ -125,11 +125,13 @@
     // Project tilted circular trajectories through a perspective camera.
     function project(a,r,tilt,bank) {
       const x=r*cos(a), y=r*sin(a)*sin(tilt), z=r*sin(a)*cos(tilt);
-      const scale=5/(5-z);
-      return [(x*cos(bank)-y*sin(bank))*scale,(x*sin(bank)+y*cos(bank))*scale,z,scale];
+      // Moving the viewpoint shifts near objects more than distant ones.
+      const lens=5-.4*travel;
+      const scale=lens/(lens-z);
+      return [(x*cos(bank)-y*sin(bank))*scale,(x*sin(bank)+y*cos(bank)-travel*z*.095)*scale,z,scale];
     }
     for(const [i,r,tilt,roll] of [[0,1.12,.355,-.46],[1,1.21,.348,-.48],[2,1.065,.74,.65]]) {
-      const angle=roll+.058*sin(t*.29+i*.4)+dx*.085;
+      const angle=roll+.058*sin(t*.29+i*.4)+dx*.085+travel*.18;
       const position=a=>project(a,r,tilt+.04*cos(t*.34)+dy*.085,angle);
       for(let side=0;side<2;side++) {
         const c=(side?back:front).ctx;
@@ -148,14 +150,14 @@
       const moons=i===0?[[2.72,.108,violet],[.27,.042,ice],[5,.025,pink]]:
                   i===1?[[3.47,.033,ice],[.94,.018,pink]]:[[5.26,.126,ice],[3.76,.025,violet]];
       for(const [start,size,texture] of moons) {
-        const a=i===2?start+.17*sin(t*.31):start+.31*sin(t*.32+i*.74);
+        const a=i===2?start+.17*sin(t*.31)-travel*.19:start+.31*sin(t*.32+i*.74)+travel*.29;
         const [x,y,z,scale]=position(a),radius=size*scale;
         const c=(z<0?back:front).ctx;
         glow(c,x,y,radius*1.8,'#bc78ff78');
         c.drawImage(texture,x-radius*1.2,y-radius*1.2,radius*2.4,radius*2.4);
       }
       if (i<2) {
-        const a=t*(i?-.55:.46)+.15+i;
+        const a=travel*.85+t*(i?-.55:.46)+.15+i;
         for(let j=0;j<24;j++){
           const [x,y,z]=position(a+(i?1:-1)*j*.009);
           const c=(z<0?back:front).ctx;
@@ -167,7 +169,7 @@
       }
     }
     back.ctx.restore();front.ctx.restore();
-    portrait.style.transform='translate3d('+dx*9+'px,'+(dy*7+4*sin(t*.9))+'px,0) rotateY('+(-7+dx*13)+'deg) rotateX('+(-dy*10)+'deg) rotateZ('+(2.8+sin(t*.66)*.85)+'deg)';
+    portrait.style.transform='translate3d('+dx*9+'px,'+(dy*7+4*sin(t*.9))+'px,'+(-54*travel)+'px) rotateY('+(-7+dx*13+travel*15)+'deg) rotateX('+(-dy*10+travel*9)+'deg) rotateZ('+(2.8+sin(t*.66)*.85)+'deg)';
   }
   // Three small rotating wire sculptures, depth-sorted before drawing.
   let models=[];
@@ -340,9 +342,15 @@
   demo.addEventListener('ended',()=>{demo.load();coverDemo()});
   let px=0,py=0,dx=0,dy=0,time=0,last=0,frame=0;
   const proof=$('.proof');
+  let runway=1;
   let showHero=true,showProof=true,lastSculpture=-1;
   function draw() {
-    if(showHero) orbit(time,dx,dy);
+    if(showHero) {
+      const travel=reduced.matches ? 0 : clamp(scrollY/runway,0,1);
+      orbit(time,dx,dy,travel);
+      sky.style.transform='translate3d('+(-dx*10)+'px,'+(travel*runway*.15-dy*9)+'px,0) scale(1.04)';
+      figure.style.transform='translate3d(0,'+(travel*unit*.094)+'px,0)';
+    }
     if(showProof && (time-lastSculpture>=.05 || reduced.matches)) {
       models.forEach((m,i)=>sculpture(m,i,time));
       lastSculpture=time;
@@ -365,6 +373,7 @@
   }
   function resize() {
     unit=figure.clientWidth;
+    runway=Math.max(1,hero.offsetHeight);
     back=surface($('.rings'));front=surface($('.satellites'));
     lastSculpture=-1;
     models=icons.map(c=>surface(c,2));paintSky(sky);paintSky(end,true);cityscape();draw();
@@ -411,7 +420,17 @@
     card.addEventListener('pointerleave',()=>{card.style.removeProperty('--rx');card.style.removeProperty('--ry')});
   });
   const progress=$('.reading-progress');
+  // The far sky drifts behind Soozie as the contact panel enters.
+  let driftFrame=0;
+  function drift(){
+    driftFrame=0;
+    const rect=end.parentElement.getBoundingClientRect();
+    const phase=clamp((innerHeight-rect.top)/(rect.height+innerHeight),0,1);
+    end.style.transform=reduced.matches?'none':'translateY('+((phase-.26)*9)+'%)';
+  }
+  reduced.addEventListener('change',drift);
   function scrollProgress() {
+    if(!driftFrame) driftFrame=requestAnimationFrame(drift);
     progress.style.setProperty('--progress',clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight),0,1));
   }
   scrollProgress();addEventListener('scroll',scrollProgress,{passive:true});

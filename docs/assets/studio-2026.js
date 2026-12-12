@@ -137,8 +137,28 @@ if ("IntersectionObserver" in window) {
     cancelAnimationFrame(frame);
     if(visible.size&&!motion.matches&&!document.hidden) frame=requestAnimationFrame(animate);
   }
+  // Respect native scrolling and leave text, links and controls in normal flow.
+  const subject=header.querySelector('.studio-hero-photo img,.banner-image,.constellation');
+  let pending=0,range=1;
+  function parallax(){
+    pending=0;
+    const phase=motion.matches?0:clamp(scrollY/range,0,1);
+    sky.style.transform='translate3d(0,'+(phase*range*.105)+'px,0)';
+    if(subject){
+      subject.style.translate='0 '+(phase*Math.min(23,range*.034))+'px';
+      subject.style.rotate='x '+(phase*8)+'deg';
+    }
+  }
+  function onScroll(){
+    if(!pending&&!motion.matches) pending=requestAnimationFrame(parallax);
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  motion.addEventListener('change',parallax);
   function resize(){
-    backdrop();
+    range=Math.max(1,header.offsetHeight);
+    if(subject){subject.style.translate='none';subject.style.rotate='none'}
+    sky.style.transform='none';
+    backdrop();parallax();
     pieces.forEach((el,i)=>{
       models.set(el,surface(el,2));sculpture(models.get(el),i%3,1);
     });
